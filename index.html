@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BVS Babu • Developer portfolio</title>
+<title>Seshu Battu • Platform engineering</title>
 <style>
 :root{--ink:#172337;--blue:#254ee8;--paper:#faf9f3}
 *{box-sizing:border-box}
@@ -41,15 +41,28 @@ summary{cursor:pointer;font-weight:bold}
 #work h2{margin:12px 0}
 footer{border-top:1px solid #ccd0ce;flex-wrap:wrap}
 @media(max-width:760px){.hero,.grid{grid-template-columns:1fr}.hero{padding:40px 0}svg{max-width:330px}nav,header,.actions{gap:15px}nav{font-size:14px}#work{display:block}.logo{font-size:17px}article{padding:22px}}
+#work{display:block}
+#work p{max-width:70ch}
+#results article{background:white;padding:22px;display:flex;flex-direction:column}
+#results{align-items:stretch}
+#results h3{font-size:23px;letter-spacing:-.03em;margin:14px 0;line-height:1.2}
+#results strong{margin-top:auto}
+#results a{color:var(--blue);margin-top:14px}
+#results p{margin:8px 0 18px}
+#results .tag{color:#275f53}
+.tools{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:15px}
+select{font:inherit;padding:9px;background:white;border:1px solid #adb6bb;border-radius:7px}
+#status{font-size:14px}
+@media(max-width:500px){header{flex-wrap:wrap}.hero{padding-top:24px}}
 </style>
-<header><a class="logo" href="#"><span>&lt;</span>bvsbabu<span>/&gt;</span></a><nav><a href="#about">About</a><a href="#projects">Projects</a><a href="#work">Job search</a></nav></header>
+<header><a class="logo" href="#"><span>&lt;</span>bvsbabu<span>/&gt;</span></a><nav><a href="#about">About</a><a href="#projects">Expertise</a><a href="#work">Job search</a></nav></header>
 <main>
 <section class="hero" id="about">
 <div>
-<small>Open to internships</small>
-<h1>Hi, I’m <span>BVS Babu.</span></h1>
-<p>I’m a developer who likes making everyday tasks easier. I build small web apps and Python tools to organize work, explore data, and automate repetitive steps.</p>
-<div class="actions"><a class="button" href="#projects">View projects ↓</a><a href="https://github.com/bvsbabu">GitHub ↗</a></div>
+<small>Platform engineering · Dallas–Fort Worth</small>
+<h1>Hi, I’m <span>Seshu Battu.</span></h1>
+<p>I lead cloud engineering and DevOps teams. My 15+ years in technology include migrating applications to AWS, securing container images and automating software delivery.</p>
+<div class="actions"><a class="button" href="#work">Job matches ↓</a><a href="https://github.com/bvsbabu">GitHub ↗</a></div>
 </div>
 <svg viewBox="0 0 460 370" aria-hidden="true" fill="none">
 <defs>
@@ -77,16 +90,56 @@ footer{border-top:1px solid #ccd0ce;flex-wrap:wrap}
 <path d="M362 285q-24-17 5-30t-17-35"/>
 </g></svg>
 </section>
-<section id="projects">
-<h2>Sample internal projects</h2>
+<section id="projects"><h2>Engineering leadership</h2>
 <div class="grid">
-<article><span class="tag">01 / Python + SQLite</span><h3>Task board</h3><p>A shared queue for team requests, with an owner and due date for each task.</p><details><summary>Project notes</summary><p>The weekly view groups overdue tasks by owner so the team can follow up during standup.</p></details></article>
-<article><span class="tag">02 / Python + pandas</span><h3>Report builder</h3><p>A script that combines weekly CSV exports into one spreadsheet for review.</p><details><summary>Project notes</summary><p>It checks column names and flags missing values before calculating weekly totals.</p></details></article>
-<article><span class="tag">03 / JavaScript + CSS</span><h3>Team handbook</h3><p>A searchable home for setup guides, team contacts, and onboarding checklists.</p><details><summary>Project notes</summary><p>Readers can filter by topic and copy a direct link to any guide.</p></details></article>
-</div>
-</section>
-<section id="work"><div><span class="tag">Job search</span><h2>What I’m looking for</h2><p>I’m interested in software development internships where I can work with Python or JavaScript, learn from code reviews, and build tools people use every day.</p></div>
-<a class="button" href="https://www.linkedin.com/jobs/search/?keywords=Software%20Developer%20Intern">Search internships ↗</a></section>
-</main>
-<footer>Sample portfolio · BVS Babu<a href="#">Back to top ↑</a></footer>
-</html>
+<article><span class="tag">01 / Platform</span><h3>Shared services</h3><p>I lead teams that run AWS container platforms and manage ECS deployments, ECR repositories and image lifecycles.</p></article>
+<article><span class="tag">02 / Modernization</span><h3>Cloud migration</h3><p>I help teams move workloads to AWS, automate infrastructure with Terraform and plan for cost and disaster recovery.</p></article>
+<article><span class="tag">03 / DevOps</span><h3>Secure delivery</h3><p>I work across teams on vulnerability management, patch automation and CI/CD pipelines using Jenkins, GitLab and Python.</p></article>
+</div></section>
+<section id="work"><span class="tag">Dallas–Fort Worth + US remote</span><h2>Leadership job matches</h2>
+<p>Manager and lead roles in platform engineering, shared services, cloud and DevOps. Published annual ranges reach $200K or more. Actual offers depend on location and experience.</p>
+<div class="tools"><label>Location <select id="region"><option value="">All locations</option><option>Dallas area</option><option>US remote</option></select></label>
+<label><input type="checkbox" id="floor"> Minimum salary of $200K+</label></div>
+<p id="status" aria-live="polite">Loading openings…</p>
+<div class="grid" id="results"></div>
+<noscript>Enable JavaScript to see current job matches.</noscript></section></main>
+<footer>Seshu Battu · Platform engineering<a href="#">Back to top ↑</a></footer>
+<script>
+const byId = id => document.getElementById(id);
+const money = n => '$' + n.toLocaleString('en-US');
+function element(tag, label, style=''){
+  const node = document.createElement(tag);
+  node.textContent = label;
+  node.className = style;
+  return node;
+}
+function render(feed){
+  const jobs = feed.jobs.filter(j => (!byId('region').value || j.region === byId('region').value)
+    && (!byId('floor').checked || j.low >= 200000));
+  byId('status').textContent = (jobs.length ? jobs.length+' matching roles' : 'No openings match these filters')
+    + ' · Feed updated '+ new Date(feed.updated_at).toLocaleString();
+  const cards = jobs.map(j=>{
+    const card = element('article','');
+    const link = element('a','View at '+j.company+' ↗');
+    if(new URL(j.url).protocol === 'https:') link.href = j.url;
+    card.append(element('span',j.company+' · '+(j.region==='Dallas area'?j.location:j.region),'tag'),
+      element('h3',j.title),element('p',j.matched_keywords.slice(0,6).join(' · ')),
+      element('strong',money(j.low)+' – '+money(j.high)),
+      element('span',j.low>=200000?'Minimum meets $200K':'Upper range only'),link);
+    return card;
+  });
+  byId('results').replaceChildren(...cards);
+}
+async function refresh(){
+  try {
+    const response = await fetch('https://raw.githubusercontent.com/bvsbabu/job-matcher/main/docs/data/jobs.json',{cache:'no-store'});
+    if(!response.ok) throw Error();
+    const feed = await response.json();
+    render(feed);
+    for(const id of ['region','floor']) byId(id).onchange = ()=>render(feed);
+  } catch {
+    byId('status').textContent = 'Job feed unavailable. Please reload to retry.';
+  }
+}
+refresh();
+</script></html>
