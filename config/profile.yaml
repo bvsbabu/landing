@@ -1,0 +1,108 @@
+salary_target: 200000
+skills: [AWS, ECS, ECR, Docker, Terraform, CloudFormation, Python, Java, Jenkins, GitLab, CI/CD, DevOps, cloud migration, vulnerability management, security, automation, disaster recovery, governance, mentoring, distributed systems, infrastructure, reliability, cloud, platform engineering, shared services]
+citi_irving:
+  - engineering-experience-and-infrastructure-ci-cd-director/287/103482437312
+greenhouse_boards:
+  - name: "Toyota Connected North America"
+    token: "toyotaconnected"
+  - name: "Airbnb"
+    token: "airbnb"
+  - name: "Databricks"
+    token: "databricks"
+  - name: "Cloudflare"
+    token: "cloudflare"
+  - name: "Stripe"
+    token: "stripe"
+
+  - name: "Coinbase"
+    token: "coinbase"
+  - name: "Affirm"
+    token: "affirm"
+  - name: "Reddit"
+    token: "reddit"
+  - name: "GitLab"
+    token: "gitlab"
+  - name: "Dropbox"
+    token: "dropbox"
+  - name: "Okta"
+    token: "okta"
+  - name: "Twilio"
+    token: "twilio"
+  - name: "Robinhood"
+    token: "robinhood"
+  - name: "Samsara"
+    token: "samsara"
+  - name: "Toast"
+    token: "toast"
+  - name: "SoFi"
+    token: "sofi"
+  - name: "Zscaler"
+    token: "zscaler"
+  - name: "DoorDash"
+    token: "doordashusa"
+  - name: "Elastic"
+    token: "elastic"
+  - name: "Grafana"
+    token: "grafanalabs"
+  - name: "Verkada"
+    token: "verkada"
+
+lever_boards: []
+
+ashby_boards:
+  - name: "Ashby"
+    token: "ashby"
+
+  - name: "Ramp"
+    token: "ramp"
+  - name: "Vanta"
+    token: "vanta"
+  - name: "OpenAI"
+    token: "openai"
+  - name: "Notion"
+    token: "notion"
+  - name: "Zapier"
+    token: "zapier"
+  - name: "Mercury"
+    token: "mercury"
+  - name: "Deel"
+    token: "deel"
+  - name: "Linear"
+    token: "linear"
+
+career_portals:
+  - name: "Freddie Mac Careers"
+    type: "phenom_sitemap_or_search"
+    search_urls:
+      - "https://careers.freddiemac.com/us/en/c/technology-jobs"
+      - "https://careers.freddiemac.com/us/en/search-results?keywords=Platform"
+      - "https://careers.freddiemac.com/us/en/search-results?keywords=DevOps"
+      - "https://careers.freddiemac.com/us/en/search-results?keywords=Cloud"
+    base_url: "https://careers.freddiemac.com"
+  - name: "Toyota Careers"
+    type: "phenom_sitemap_or_search"
+    search_urls:
+      - "https://careers.toyota.com/us/en/search-results?keywords=DevOps"
+      - "https://careers.toyota.com/us/en/search-results?keywords=Platform"
+      - "https://careers.toyota.com/us/en/search-results?keywords=Software%20Engineering"
+    base_url: "https://careers.toyota.com"
+  - name: "Citi Careers"
+    type: "generic_links"
+    search_urls:
+      - "https://jobs.citi.com/search-jobs/DevOps/287/1"
+      - "https://jobs.citi.com/search-jobs/Platform%20Engineering/287/1"
+      - "https://jobs.citi.com/search-jobs/Cloud%20Engineering/287/1"
+    base_url: "https://jobs.citi.com"
+
+rss_feeds:
+  - name: "We Work Remotely - DevOps & Sysadmin"
+    url: "https://weworkremotely.com/categories/remote-devops-sysadmin-jobs.rss"
+  - name: "We Work Remotely - Programming"
+    url: "https://weworkremotely.com/categories/remote-programming-jobs.rss"
+
+json_apis:
+  - name: "Remotive"
+    url: "https://remotive.com/api/remote-jobs"
+  - name: "Arbeitnow"
+    url: "https://www.arbeitnow.com/api/job-board-api"
+

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seshu Battu • Leadership jobs</title>
+<link rel="stylesheet" href="../site.css">
+<header><a class="logo" href="../">Seshu Battu</a><nav><a href="../">&larr; Portfolio</a></nav></header><main>
+<section id="work"><span class="tag">Dallas–Fort Worth + US remote</span><h1>Leadership job matches</h1>
+<p>Manager and lead roles in platform engineering, shared services, cloud and DevOps. Published annual ranges reach $200K or more. Actual offers depend on location and experience.</p>
+<div class="tools">
+<input id="search" type="search" aria-label="Search jobs" placeholder="Role, company or skill">
+<label>Match score <select id="score"><option value="0">Any</option><option>55</option><option>70</option><option>85</option></select></label><label>Location <select id="region"><option value="">All locations</option><option>Dallas area</option><option>US remote</option></select></label>
+<label><input type="checkbox" id="floor"> Minimum salary of $200K+</label></div>
+<p id="status" aria-live="polite">Loading openings…</p>
+<div class="grid" id="results"></div>
+<noscript>Enable JavaScript to see current job matches.</noscript></section></main>
+<footer>Seshu Battu · Platform engineering<a href="#">Back to top ↑</a></footer>
+<script>
+const byId = id => document.getElementById(id);
+const money = n => '$' + n.toLocaleString('en-US');
+function element(tag, label, style=''){
+  const node = document.createElement(tag);
+  node.textContent = label;
+  node.className = style;
+  return node;
+}
+function render(feed){
+  const query = byId('search').value.trim().toLowerCase();
+  const jobs = feed.jobs.filter(j => j.score >= Number(byId('score').value)
+    && [j.company,j.title,j.location,j.region,...j.matched_keywords].join(' ').toLowerCase().includes(query)
+    && (!byId('region').value || j.region === byId('region').value)
+    && (!byId('floor').checked || j.low >= 200000));
+  byId('status').textContent = (jobs.length ? jobs.length+' matching roles' : 'No openings match these filters')
+    + ' · Feed updated '+ new Date(feed.updated_at).toLocaleString();
+  const cards = jobs.map(j=>{
+    const card = element('article','');
+    const link = element('a','View at '+j.company+' ↗');
+    if(new URL(j.url).protocol === 'https:') link.href = j.url;
+    card.append(element('span',j.company+' · '+(j.region==='Dallas area'?j.location:j.region),'tag'),
+      element('h3',j.title),element('p','Match '+j.score+'/100 ? '+j.matched_keywords.slice(0,6).join(' · ')),
+      element('strong',money(j.low)+' – '+money(j.high)),
+      element('span',j.low>=200000?'Minimum meets $200K':'Upper range only'),link);
+    return card;
+  });
+  byId('results').replaceChildren(...cards);
+}
+async function refresh(){
+  try {
+    let response;
+    try {
+      response = await fetch('https://raw.githubusercontent.com/bvsbabu/landing/main/jobs/jobs.json',{cache:'no-store'});
+      if(!response.ok) throw Error();
+    } catch {
+      response = await fetch('./jobs.json');
+    }
+    if(!response.ok) throw Error();
+    const feed = await response.json();
+    render(feed);
+    for(const id of ['region','floor','score','search']) byId(id).oninput = ()=>render(feed);
+  } catch {
+    byId('status').textContent = 'Job feed unavailable. Please reload to retry.';
+  }
+}
+refresh();
+</script></html>
