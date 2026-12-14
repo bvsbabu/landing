@@ -1,5 +1,5 @@
 salary_target: 200000
-skills: [AWS, ECS, ECR, Docker, Terraform, CloudFormation, Python, Java, Jenkins, GitLab, CI/CD, DevOps, cloud migration, vulnerability management, security, automation, disaster recovery, governance, mentoring, distributed systems, infrastructure, reliability, cloud, platform engineering, shared services]
+skills: [AWS, ECS, ECR, Docker, Terraform, CloudFormation, Python, Java, Jenkins, GitLab, CI/CD, DevOps, cloud migration, vulnerability management, security, automation, disaster recovery, governance, mentoring, distributed systems, infrastructure, reliability, cloud, platform engineering, shared services, finops]
 citi_irving:
   - engineering-experience-and-infrastructure-ci-cd-director/287/103482437312
 greenhouse_boards:
@@ -47,9 +47,27 @@ greenhouse_boards:
   - name: "Verkada"
     token: "verkada"
 
-lever_boards: []
+  - {name: Datadog, token: datadog}
+  - {name: MongoDB, token: mongodb}
+  - {name: Fastly, token: fastly}
+  - {name: Roblox, token: roblox}
+  - {name: CoreWeave, token: coreweave}
+  - {name: Rubrik, token: rubrik}
+  - {name: Netskope, token: netskope}
+  - {name: Fivetran, token: fivetran}
+
+lever_boards:
+  - {name: Palantir, token: palantir}
+  - {name: Zoox, token: zoox}
+  - {name: Included Health, token: includedhealth}
 
 ashby_boards:
+  - {name: Temporal, token: temporal}
+  - {name: ClickHouse, token: clickhouse}
+  - {name: Cribl, token: cribl}
+  - {name: Supabase, token: supabase}
+  - {name: Perplexity, token: perplexity}
+  - {name: Modal, token: modal}
   - name: "Ashby"
     token: "ashby"
 

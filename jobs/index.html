@@ -7,6 +7,23 @@
 <header><a class="logo" href="../">Seshu Battu</a><nav><a href="../">&larr; Portfolio</a></nav></header><main>
 <section id="work"><span class="tag">Dallas–Fort Worth + US remote</span><h1>Leadership job matches</h1>
 <p>Manager and lead roles in platform engineering, shared services, cloud and DevOps. Published annual ranges reach $200K or more. Actual offers depend on location and experience.</p>
+<details class="boards">
+  <summary>Search other job boards</summary>
+  <p>These searches open on external sites and may include jobs with no posted salary. They are separate from the scored matches below.</p>
+  <p><strong>Dallas area</strong>
+    <a href="https://www.linkedin.com/jobs/search/?keywords=Platform%20Engineering%20Manager&amp;location=Dallas%2C%20Texas">LinkedIn ↗</a>
+    <a href="https://www.dice.com/jobs/q-platform-l-Dallas%2C%2BTX-jobs">Dice ↗</a>
+    <a href="https://www.indeed.com/jobs?q=platform+engineering+manager&amp;l=Dallas%2C+TX">Indeed ↗</a>
+  </p>
+  <p><strong>US remote</strong>
+    <a href="https://www.linkedin.com/jobs/search/?keywords=Platform%20Engineering%20Manager&amp;location=United%20States&amp;f_WT=2">LinkedIn ↗</a>
+    <a href="https://www.indeed.com/jobs?q=cloud+engineering+manager&amp;l=Remote">Indeed ↗</a>
+  </p>
+  <p><strong>More options</strong>
+    <a href="https://builtin.com/jobs/dev-engineering/search/engineering-manager">Built In · Engineering managers ↗</a>
+    <a href="https://wellfound.com/jobs/">Wellfound · Startups ↗</a>
+  </p>
+</details>
 <div class="tools">
 <input id="search" type="search" aria-label="Search jobs" placeholder="Role, company or skill">
 <label>Match score <select id="score"><option value="0">Any</option><option>55</option><option>70</option><option>85</option></select></label><label>Location <select id="region"><option value="">All locations</option><option>Dallas area</option><option>US remote</option></select></label>
@@ -37,7 +54,9 @@ function render(feed){
     const link = element('a','View at '+j.company+' ↗');
     if(new URL(j.url).protocol === 'https:') link.href = j.url;
     card.append(element('span',j.company+' · '+(j.region==='Dallas area'?j.location:j.region),'tag'),
-      element('h3',j.title),element('p','Match '+j.score+'/100 ? '+j.matched_keywords.slice(0,6).join(' · ')),
+      element('h3',j.title),element('p','Match '+j.score+'/100'));
+    if(j.explanation) card.append(element('p',j.explanation,'explanation'));
+    card.append(element('p','Matched keywords: '+j.matched_keywords.join(' · ')),
       element('strong',money(j.low)+' – '+money(j.high)),
       element('span',j.low>=200000?'Minimum meets $200K':'Upper range only'),link);
     return card;
@@ -47,11 +66,15 @@ function render(feed){
 async function refresh(){
   try {
     let response;
-    try {
-      response = await fetch('https://raw.githubusercontent.com/bvsbabu/landing/main/jobs/jobs.json',{cache:'no-store'});
-      if(!response.ok) throw Error();
-    } catch {
-      response = await fetch('./jobs.json');
+    if (['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
+      response = await fetch('./jobs.json', {cache:'no-store'});
+    } else {
+      try {
+        response = await fetch('https://raw.githubusercontent.com/bvsbabu/landing/main/jobs/jobs.json',{cache:'no-store'});
+        if(!response.ok) throw Error();
+      } catch {
+        response = await fetch('./jobs.json');
+      }
     }
     if(!response.ok) throw Error();
     const feed = await response.json();

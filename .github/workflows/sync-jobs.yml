@@ -27,7 +27,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install pyyaml feedparser requests beautifulsoup4
 
-      - run: python -m unittest discover -s scripts
+      - run: python -m unittest discover -s test
 
       - name: Fetch latest jobs
         run: python scripts/fetch_jobs.py

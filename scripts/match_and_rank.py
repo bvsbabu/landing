@@ -12,11 +12,21 @@ from bs4 import BeautifulSoup
 DFW = r"\b(dallas|dfw|fort worth|plano|frisco|irving|richardson|addison|westlake tx|southlake|mckinney|carrollton|lewisville)\b"
 ROLE = r"\b(manager|lead|director|head of)\b"
 AREA = r"\b(platform|infrastructure|cloud|devops|devsecops|site reliability|sre|shared services?|vulnerability management|ci/cd|developer productivity)\b"
-EXCLUDE = r"\b(product manager|marketing|sales|finance|policy|tax|program manager|education|payments|ranking|finhub|recruiting|account manager|analyst)\b"
+EXCLUDE = r"\b(product manager|director of product(?! engineering)|marketing|sales|finance|policy|tax|program manager|education|payments|ranking|finhub|recruiting|account manager|analyst)\b"
 MONEY = r"\$\s*(\d{3},?\d{3}|\d{3}[kK])(?:\.00)?"
 
 def dollars(value):
     return int(value.lower().replace('k','000').replace(',',''))
+
+def score_job(title, skills):
+    bonus = re.search('devops|infrastructure|platform engineering|shared services?|cloud', title, re.I)
+    points = 5 * len(skills)
+    total = 40 + points + (10 if bonus else 0)
+    reason = f"40 base + {points} for {len(skills)} matched keywords"
+    reason += f" + 10 for '{bonus.group()}' in the title" if bonus else " + 0 title bonus"
+    if total > 100:
+        reason += " (capped at 100)"
+    return dict(score=min(100, total), explanation=reason)
 
 def match(job, cfg):
     title = job['title'].lower()
@@ -45,7 +55,7 @@ def match(job, cfg):
         return
     return {**{k:job[k] for k in ['title','company','url','source','location','published_at']},
             'region':region,'low':low,'high':high,'matched_keywords':skills,
-            'score':min(100,40+5*len(skills)+10*bool(re.search('devops|infrastructure|platform engineering|shared service|cloud',title)))}
+            **score_job(job['title'], skills)}
 
 def irving(slug):
     url = 'https://jobs.citi.com/job/irving/'+slug

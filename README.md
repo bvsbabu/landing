@@ -4,18 +4,9 @@
 
 **Maintain both pages in `landing`.** GitHub Pages publishes the root of the `main` branch. The homepage presents the professional profile and technical expertise. Its **Find jobs** link opens the searchable `/landing/jobs/` subpage. The matching code and scheduled workflow live here too.
 
-## Repository audit
+## Where the code runs
 
-| Repository | Current purpose | Recommendation |
-| --- | --- | --- |
-| `landing` | Portfolio, job search, matching scripts and automation | Make all website changes here. |
-| [landinghost](https://github.com/bvsbabu/landinghost) | Former portfolio source. Its Pages site redirects to the homepage. | Keep for old bookmarks and history. Retire the old publishing script. |
-| [job-matcher](https://github.com/bvsbabu/job-matcher) | Former standalone search. Its Pages site redirects to the jobs subpage. Its duplicate schedule is disabled. | Keep for old bookmarks and history. Leave the workflow disabled. |
-| [bvsbabu](https://github.com/bvsbabu/bvsbabu) | GitHub profile README | Maintain separately from the website. |
-
-The audit also identified an unrelated private repository. It has no role in this website.
-
-Neither legacy repository is required to build or update `landing`. Consider archiving them after checking whether old bookmarks still matter. If you archive either repository, verify its redirect afterward. Do not run the old `landinghost` publishing script because it can overwrite the consolidated site.
+GitHub Actions runs Python 3.13 on a temporary Ubuntu runner four times daily and on manual requests. Check the workflow history above for run durations. GitHub Pages serves static files. Your browser filters the ranked feed locally. Searches require no additional workflow runs, AI model, GPU or dedicated server.
 
 ## Where to make changes
 
@@ -30,8 +21,11 @@ landing/
 │   └── profile.yaml              Salary target, skills and sources
 ├── scripts/
 │   ├── fetch_jobs.py             Collect employer postings
-│   ├── match_and_rank.py         Filter, score and rank jobs
-│   └── test_match.py             Matching tests
+│   └── match_and_rank.py         Filter, score and rank jobs
+├── test/
+│   ├── test_match.py             Matching tests
+│   ├── test_sources.py           Employer feed parsing tests
+│   └── browser_check.py          Local browser tests
 ├── .github/workflows/
 │   └── sync-jobs.yml             Scheduled and manual refresh
 ├── .nojekyll                     Serve static files directly
@@ -47,9 +41,17 @@ The matcher looks for leadership roles in platform engineering, shared services,
 
 The current target is **$200,000 per year**. A role offering $170,000–$230,000 qualifies because its maximum reaches the target. Select **Minimum salary of $200K+** to show only roles starting at or above $200,000. You can also search by company, role or skill and filter by location and match score.
 
-Scores reflect title and skill overlap. The matcher uses the first dollar range it detects, which may vary by location. Employer feeds provide partial coverage. The Citi integration also checks Irving search results and selected posting URLs. Confirm salary, eligibility and closing dates with the employer.
+Eligible roles start at 40 points. Each matched profile keyword adds 5 points. A title containing DevOps, infrastructure, platform engineering, shared service or cloud adds 10 points once. Scores cap at 100. Four keywords and a title bonus yield 70 points. Roles whose minimum salary meets the target appear first, then the remaining roles. Each group is sorted by descending score.
+
+The matcher uses the first dollar range it detects, which may vary by location. Employer feeds provide partial coverage. The Citi integration also checks Irving search results and selected posting URLs. Confirm salary, eligibility and closing dates with the employer.
 
 Edit [profile.yaml](config/profile.yaml) to change the salary target, skills or sources. Edit [match_and_rank.py](scripts/match_and_rank.py) for title and location rules. If the target changes, update the salary filter and wording in [jobs/index.html](jobs/index.html) as well.
+
+## Broaden the search
+
+The workflow reads employer boards through Greenhouse, Lever and Ashby, alongside the portals, RSS feeds and APIs in the profile. Lever salary fields are used only for annual USD pay. To add an employer, verify its board token returns jobs and add its name and token to the corresponding list in `config/profile.yaml`.
+
+Open **Search other job boards** on the jobs page for LinkedIn, Dice, Indeed, Built In and Wellfound. These links open external searches. Results do not enter the feed or affect scores. Try separate alerts for “Platform Engineering Manager”, “Director of Infrastructure” and “SRE Manager” in Dallas and remote US locations. Check postings without salary ranges manually because the automated matcher skips them.
 
 ## Refresh and publish
 
@@ -65,10 +67,25 @@ From the repository root with Python 3.13, run the following commands.
 
 ```sh
 python -m pip install pyyaml feedparser requests beautifulsoup4
-python -m unittest discover -s scripts
+python -m unittest discover -s test
 python scripts/fetch_jobs.py
 python scripts/match_and_rank.py
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [the local homepage](http://127.0.0.1:8000/) or [local job search](http://127.0.0.1:8000/jobs/). The search page prefers the published feed even during local previews. Inspect [the local JSON](http://127.0.0.1:8000/jobs/jobs.json) directly to verify newly generated results.
+Open [the local homepage](http://127.0.0.1:8000/) or [local job search](http://127.0.0.1:8000/jobs/). On localhost and loopback addresses the search reads [the local JSON](http://127.0.0.1:8000/jobs/jobs.json).
+
+## Test before publishing
+
+With the Python dependencies above and Microsoft Edge installed, run these commands from the repository root. The browser check starts its own temporary server and uses the saved feed. Neither test fetches employer postings or publishes changes.
+
+```sh
+python -m pip install playwright
+python -m unittest discover -s test -v
+python test/browser_check.py
+```
+
+## To run locally 
+
+Use the below command 
+python -m http.server 8000 --bind 127.0.0.1

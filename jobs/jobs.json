@@ -1,8 +1,32 @@
 {
-  "updated_at": "2026-12-14T02:34:54.113144+00:00",
-  "total_raw_fetched": 8078,
-  "total_matches": 6,
+  "updated_at": "2026-12-14T03:08:40.566651+00:00",
+  "total_raw_fetched": 11389,
+  "total_matches": 8,
   "jobs": [
+    {
+      "title": "Engineering Manager - Control Plane Platform Engineer",
+      "company": "ClickHouse",
+      "url": "https://jobs.ashbyhq.com/clickhouse/aefd66e4-d812-48b3-a9f6-160e19882136",
+      "source": "Ashby (ClickHouse)",
+      "location": "Europe or US Remote",
+      "published_at": "2026-10-23T19:53:47.663+00:00",
+      "region": "US remote",
+      "low": 205000,
+      "high": 250000,
+      "matched_keywords": [
+        "AWS",
+        "Docker",
+        "Terraform",
+        "CI/CD",
+        "security",
+        "disaster recovery",
+        "infrastructure",
+        "reliability",
+        "cloud"
+      ],
+      "score": 85,
+      "explanation": "40 base + 45 for 9 matched keywords + 0 title bonus"
+    },
     {
       "title": "Sr. Manager, Platform and Detection Engineering",
       "company": "Coinbase",
@@ -22,14 +46,15 @@
         "cloud",
         "platform engineering"
       ],
-      "score": 75
+      "score": 75,
+      "explanation": "40 base + 35 for 7 matched keywords + 0 title bonus"
     },
     {
       "title": "Head of Platform & Infrastructure Engineering",
       "company": "Ashby",
       "url": "https://jobs.ashbyhq.com/Ashby/5d4863d7-e1d9-4f4e-aed4-79d558185ac9",
       "source": "Ashby (Ashby)",
-      "location": "Remote - US Remote",
+      "location": "Remote - US",
       "published_at": "2026-11-06T18:31:51.791+00:00",
       "region": "US remote",
       "low": 340000,
@@ -41,7 +66,8 @@
         "reliability",
         "cloud"
       ],
-      "score": 75
+      "score": 75,
+      "explanation": "40 base + 25 for 5 matched keywords + 10 for 'Infrastructure' in the title"
     },
     {
       "title": "Engineering Experience & Infrastructure CI/CD - Director",
@@ -68,7 +94,8 @@
         "cloud",
         "platform engineering"
       ],
-      "score": 100
+      "score": 100,
+      "explanation": "40 base + 65 for 13 matched keywords + 10 for 'Infrastructure' in the title (capped at 100)"
     },
     {
       "title": "Senior Manager, Software Engineering, Infrastructure",
@@ -88,7 +115,8 @@
         "reliability",
         "cloud"
       ],
-      "score": 80
+      "score": 80,
+      "explanation": "40 base + 30 for 6 matched keywords + 10 for 'Infrastructure' in the title"
     },
     {
       "title": "Engineering Manager - Grafana Infrastructure | USA | Remote",
@@ -108,7 +136,27 @@
         "cloud",
         "platform engineering"
       ],
-      "score": 80
+      "score": 80,
+      "explanation": "40 base + 30 for 6 matched keywords + 10 for 'Infrastructure' in the title"
+    },
+    {
+      "title": "Manager, Platform Architecture",
+      "company": "Temporal",
+      "url": "https://jobs.ashbyhq.com/temporal/b69a5cca-fc99-40a0-92f8-6f8616369a8e",
+      "source": "Ashby (Temporal)",
+      "location": "United States (Remote)",
+      "published_at": "2026-12-11T15:59:12.370+00:00",
+      "region": "US remote",
+      "low": 165200,
+      "high": 216825,
+      "matched_keywords": [
+        "distributed systems",
+        "infrastructure",
+        "reliability",
+        "cloud"
+      ],
+      "score": 60,
+      "explanation": "40 base + 20 for 4 matched keywords + 0 title bonus"
     },
     {
       "title": "Senior Manager, Software Engineering - AI Developer Productivity (Dev Agents and SRE AI)",
@@ -124,7 +172,8 @@
         "infrastructure",
         "cloud"
       ],
-      "score": 50
+      "score": 50,
+      "explanation": "40 base + 10 for 2 matched keywords + 0 title bonus"
     }
   ]
 }

@@ -52,6 +52,16 @@ def fetch_greenhouse_boards(boards):
     return jobs
 
 
+def lever_pay(item):
+    salary = item.get("salaryRange") or {}
+    if salary.get("currency") != "USD" or salary.get("interval") != "per-year-salary":
+        return ""
+    low, high = salary.get("min"), salary.get("max")
+    if all(isinstance(n, (float, int)) and n > 0 for n in (low, high)):
+        return f"${low:,.0f} - ${high:,.0f}"
+    return ""
+
+
 def fetch_lever_boards(boards):
     jobs = []
     for board in boards:
@@ -64,16 +74,23 @@ def fetch_lever_boards(boards):
             items = resp.json()
             for item in items:
                 cats = item.get("categories") or {}
-                loc = cats.get("location") or cats.get("allLocations") or ""
+                loc = cats.get("allLocations") or cats.get("location") or ""
                 if isinstance(loc, list):
                     loc = ", ".join(loc)
+                if item.get("workplaceType") == "remote" and "remote" not in loc.lower():
+                    loc += " Remote"
                 jobs.append({
                     "source": f"Lever ({name})",
+                    "pay": lever_pay(item),
                     "title": (item.get("text") or "").strip(),
                     "company": name,
                     "location": str(loc).strip(),
                     "url": (item.get("hostedUrl") or "").strip(),
-                    "summary": (item.get("descriptionPlain") or item.get("description") or "").strip(),
+                    "summary": " ".join(filter(None, [
+                        item.get("descriptionPlain") or item.get("description"),
+                        *(part.get("content") for part in item.get("lists") or []),
+                        item.get("additionalPlain") or item.get("additional"),
+                    ])),
                     "published_at": datetime.now(timezone.utc).isoformat(),
                 })
             print(f"[INFO] Lever ({name}): fetched {len(items)} entries")
@@ -93,12 +110,14 @@ def fetch_ashby_boards(boards):
             resp.raise_for_status()
             items = resp.json().get("jobs", [])
             for item in items:
-                loc = item.get("location") or ("Remote" if item.get("isRemote") else "")
+                loc = item.get("location") or ""
+                if item.get("isRemote") and "remote" not in loc.lower():
+                    loc += " Remote"
                 jobs.append({
                     "source": f"Ashby ({name})",
                     "title": (item.get("title") or "").strip(),
                     "company": name,
-                    "location": str(loc).strip() + (" Remote" if item.get("isRemote") else ""),
+                    "location": loc.strip(),
                     "pay": (item.get("compensation") or {}).get("compensationTierSummary",""),
                     "url": (item.get("jobUrl") or "").strip(),
                     "summary": (item.get("descriptionHtml") or "").strip(),
