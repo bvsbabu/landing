@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-15T00:14:50.433551+00:00",
-  "total_raw_fetched": 11290,
-  "total_matches": 8,
+  "updated_at": "2026-12-16T01:50:34.257707+00:00",
+  "total_raw_fetched": 11292,
+  "total_matches": 9,
   "jobs": [
     {
       "title": "Engineering Manager - Control Plane Platform Engineer",
@@ -68,6 +68,25 @@
       ],
       "score": 75,
       "explanation": "40 base + 25 for 5 matched keywords + 10 for 'Infrastructure' in the title"
+    },
+    {
+      "title": "Infrastructure Partnership Delivery Lead",
+      "company": "OpenAI",
+      "url": "https://jobs.ashbyhq.com/openai/176b9de4-a5cf-4655-987c-872da1f5fe57",
+      "source": "Ashby (OpenAI)",
+      "location": "US - Remote",
+      "published_at": "2026-12-15T04:05:29.305+00:00",
+      "region": "US remote",
+      "low": 226000,
+      "high": 378000,
+      "matched_keywords": [
+        "security",
+        "infrastructure",
+        "reliability",
+        "cloud"
+      ],
+      "score": 70,
+      "explanation": "40 base + 20 for 4 matched keywords + 10 for 'Infrastructure' in the title"
     },
     {
       "title": "Engineering Experience & Infrastructure CI/CD - Director",
