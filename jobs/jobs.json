@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-17T21:43:34.066655+00:00",
-  "total_raw_fetched": 11333,
-  "total_matches": 9,
+  "updated_at": "2026-12-18T03:40:28.686788+00:00",
+  "total_raw_fetched": 11322,
+  "total_matches": 10,
   "jobs": [
     {
       "title": "Engineering Manager - Control Plane Platform Engineer",
@@ -45,6 +45,28 @@
         "infrastructure",
         "cloud",
         "platform engineering"
+      ],
+      "score": 75,
+      "explanation": "40 base + 35 for 7 matched keywords + 0 title bonus"
+    },
+    {
+      "title": "Engineering Manager - ClickPipes Platform",
+      "company": "ClickHouse",
+      "url": "https://jobs.ashbyhq.com/clickhouse/5c14deb5-a115-4ac0-948d-eeaf0ef19698",
+      "source": "Ashby (ClickHouse)",
+      "location": "United States Remote",
+      "published_at": "2026-12-17T16:18:34.746+00:00",
+      "region": "US remote",
+      "low": 200000,
+      "high": 270000,
+      "matched_keywords": [
+        "AWS",
+        "Terraform",
+        "distributed systems",
+        "infrastructure",
+        "reliability",
+        "cloud",
+        "shared services"
       ],
       "score": 75,
       "explanation": "40 base + 35 for 7 matched keywords + 0 title bonus"
