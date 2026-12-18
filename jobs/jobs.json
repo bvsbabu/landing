@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-18T17:16:28.214941+00:00",
-  "total_raw_fetched": 11301,
-  "total_matches": 10,
+  "updated_at": "2026-12-18T21:30:34.382205+00:00",
+  "total_raw_fetched": 11313,
+  "total_matches": 11,
   "jobs": [
     {
       "title": "Engineering Manager - Control Plane Platform Engineer",
@@ -179,6 +179,27 @@
       ],
       "score": 80,
       "explanation": "40 base + 30 for 6 matched keywords + 10 for 'Infrastructure' in the title"
+    },
+    {
+      "title": "Manager, Cloud Onboarding Architects",
+      "company": "Fivetran",
+      "url": "https://www.fivetran.com/careers/job?gh_jid=8238650003",
+      "source": "Greenhouse (Fivetran)",
+      "location": "Remote, Colorado, United States, AMER",
+      "published_at": "2026-12-18T15:16:05-05:00",
+      "region": "US remote",
+      "low": 177849,
+      "high": 222311,
+      "matched_keywords": [
+        "AWS",
+        "GitLab",
+        "DevOps",
+        "security",
+        "infrastructure",
+        "cloud"
+      ],
+      "score": 80,
+      "explanation": "40 base + 30 for 6 matched keywords + 10 for 'Cloud' in the title"
     },
     {
       "title": "Manager, Platform Architecture",
