@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-20T03:18:56.952150+00:00",
-  "total_raw_fetched": 11290,
-  "total_matches": 11,
+  "updated_at": "2026-12-20T11:30:02.064512+00:00",
+  "total_raw_fetched": 11287,
+  "total_matches": 10,
   "jobs": [
     {
       "title": "Engineering Manager - Control Plane Platform Engineer",
@@ -109,34 +109,6 @@
       ],
       "score": 70,
       "explanation": "40 base + 20 for 4 matched keywords + 10 for 'Infrastructure' in the title"
-    },
-    {
-      "title": "Engineering Experience & Infrastructure CI/CD - Director",
-      "company": "Citi",
-      "url": "https://jobs.citi.com/job/irving/engineering-experience-and-infrastructure-ci-cd-director/287/103482437312",
-      "source": "Citi Careers",
-      "location": "Irving, TX",
-      "published_at": "2026-11-18",
-      "region": "Dallas area",
-      "low": 170000,
-      "high": 300000,
-      "matched_keywords": [
-        "AWS",
-        "Terraform",
-        "Python",
-        "Java",
-        "Jenkins",
-        "GitLab",
-        "CI/CD",
-        "DevOps",
-        "automation",
-        "infrastructure",
-        "reliability",
-        "cloud",
-        "platform engineering"
-      ],
-      "score": 100,
-      "explanation": "40 base + 65 for 13 matched keywords + 10 for 'Infrastructure' in the title (capped at 100)"
     },
     {
       "title": "Senior Manager, Software Engineering, Infrastructure",
